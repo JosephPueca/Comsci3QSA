@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plague Buster</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🦠 Plague Buster</h1>
+    <nav>
+        <a href="index.html">Game</a>
+        <a href="about.html">About the Developers</a>
+        <a href="Origin-Inspiration.html">Origin & Inspiration</a>
+    </nav>
+</header>
+
+<section class="instructions">
+    <h2>Instructions</h2>
+    <button id="toggleInstructions">How to Play ⬇️</button>
+    <div id="instructionsContent">
+        <p>Click on the <strong>red germs</strong> to disinfect them and earn points.</p>
+        <p>Each red germ you click gives you +1 point.</p>
+        <p><strong>Be careful:</strong> clicking on a <strong>green germ</strong> ends the game immediately!</p>
+        <p>If you miss 30 red germs, the game ends.</p>
+        <p>The game has <strong>no time limit</strong> — see how long you can survive as germs spawn faster over time!</p>
+    </div>
+</section>
+
+<section class="stats">
+    <h2>Game Stats</h2>
+    <p>Score: <span id="score">0</span></p>
+    <p>Missed: <span id="missed">0</span> / 30</p>
+</section>
+
+<section class="game-area" id="gameArea">
+    <h2 class="sr-only">Game Area</h2>
+</section>
+
+<div class="start">
+    <button id="startBtn">Start Game</button>
+</div>
+
+<div id="gameOverModal" class="modal">
+    <div class="modal-content">
+        <h2 id="gameOverText">Game Over</h2>
+        <button id="playAgainBtn">Play Again</button>
+        <button id="homeBtn">Back to Homepage</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

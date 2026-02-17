@@ -1,0 +1,205 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: radial-gradient(circle at top, #1f4037, #0f2027);
+    color: white;
+    text-align: center;
+}
+
+header {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4);
+    z-index: 1000;
+}
+
+header h1 {
+    animation: pulseGlow 2.5s infinite alternate;
+    font-size: 1.8em;
+    margin: 0;
+}
+
+@keyframes pulseGlow {
+    from { text-shadow: 0 0 5px cyan; }
+    to { text-shadow: 0 0 30px #00ffff; }
+}
+
+nav a {
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: rgba(0, 255, 255, 0.1);
+    transition: 0.3s;
+    text-decoration: none;
+    color: white;
+    margin-left: 10px;
+}
+
+nav a:hover {
+    background: #00ffff;
+    color: black;
+    box-shadow: 0 0 10px #00ffff;
+    transform: scale(1.2);
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #00ffff, #00ff99);
+    color: black;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.instructions {
+    margin: 30px auto;
+    padding: 10px;
+    border: solid 3px #0e252f;
+    border-radius: 20px;
+    width: 50%;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+}
+
+#instructionsContent {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    margin-top: 10px;
+}
+
+#instructionsContent.show {
+    max-height: 500px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 20px;
+    margin: 20px;
+}
+
+.stats p,
+.high-score {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 10px cyan;
+}
+
+.high-score {
+    font-size: 20px;
+}
+
+.game-area {
+    width: 85%;
+    max-width: 700px;
+    height: 420px;
+    margin: 30px auto;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #16222a, #3a6073);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+}
+
+.germ {
+    width: 160px;
+    height: 160px;
+    position: absolute;
+    font-size: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease, text-shadow 0.2s ease;
+    animation: popIn 0.3s ease, float 2s infinite ease-in-out;
+    pointer-events: auto;
+    padding: 10px;
+    box-sizing: content-box;
+}
+
+.red-germ {
+    color: red;
+    text-shadow: 0 0 8px #ff4444, 0 0 16px #ff6666, 0 0 24px #ff8888, 0 0 32px #ffaaaa;
+}
+
+.green-germ {
+    color: green;
+    text-shadow: 0 0 8px #66ff66, 0 0 16px #88ff88, 0 0 24px #aaffaa, 0 0 32px #ccffcc;
+}
+
+.germ:hover {
+    transform: scale(1.2);
+}
+
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #1c1c1c;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px cyan;
+}
+
+.container {
+    max-width: 750px;
+    margin: 80px auto;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+    text-align: left;
+}
+
+.container h1, .container h2 {
+    text-align: center;
+    color: #00ffff;
+}
+
+.container p, .container li {
+    font-size: 1.05em;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.highlight {
+    color: #7fe3d8;
+    font-weight: 600;
+}
+
+ul {
+    padding-left: 20px;
+    text-align: center;
+    list-style-position: inside;
+}
